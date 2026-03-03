@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AT&T Rate Plan Activation Earnings Calculator</title>
+  <title>AT&amp;T Rate Plan Activation Earnings Calculator</title>
 
   <style>
     :root{
-      --bg: #0b1220;
-      --card: #ffffff;
-      --muted: #6b7280;
-      --text: #111827;
-      --line: #e5e7eb;
-      --brand: #0077be;
-      --brand-2:#00a8e0;
-      --soft: #f6f8fb;
-      --good: #0f766e;
-      --shadow: 0 18px 55px rgba(0,0,0,.18);
+      --att-blue: #00A8E0;
+      --att-blue-deep: #0077BE;
+
+      --bg: #F3F7FB;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --line: #E5E7EB;
+      --soft: #F8FAFC;
+
+      --shadow: 0 18px 55px rgba(2, 8, 23, .12);
       --radius: 16px;
       --radius-sm: 12px;
+
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
     }
@@ -30,62 +32,83 @@
       font-family: var(--sans);
       color: var(--text);
       background:
-        radial-gradient(1200px 600px at 20% 10%, rgba(0,168,224,.25), transparent 55%),
-        radial-gradient(900px 500px at 80% 20%, rgba(0,119,190,.22), transparent 60%),
-        linear-gradient(180deg, #070b15, #0b1220 55%, #0b1220);
-      padding: 42px 18px;
+        radial-gradient(1000px 520px at 20% 0%, rgba(0,168,224,.22), transparent 60%),
+        radial-gradient(900px 520px at 85% 10%, rgba(0,119,190,.18), transparent 60%),
+        linear-gradient(180deg, #ffffff, var(--bg) 30%, var(--bg));
+      padding: 40px 18px;
     }
 
-    .container{
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+    .container{ max-width: 1200px; margin: 0 auto; }
 
     /* Header */
-    .topbar{
+    .hero{
+      border-radius: 20px;
+      padding: 22px;
+      background: linear-gradient(135deg, rgba(0,168,224,.18), rgba(0,119,190,.14));
+      border: 1px solid rgba(0,119,190,.20);
+      box-shadow: 0 10px 35px rgba(2,8,23,.08);
+      margin-bottom: 18px;
+      position: relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(800px 160px at 20% 0%, rgba(0,168,224,.40), transparent 55%);
+      pointer-events:none;
+    }
+    .heroTop{
+      position:relative;
       display:flex;
       align-items:flex-start;
       justify-content:space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      color: #eaf2ff;
+      gap: 14px;
     }
     .brandblock{
       display:flex;
       flex-direction:column;
-      gap:8px;
-      max-width: 760px;
+      gap: 10px;
+      max-width: 860px;
     }
     .title{
       margin:0;
-      font-size: clamp(22px, 2.8vw, 34px);
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      font-size: clamp(22px, 2.6vw, 34px);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #031525;
     }
     .subtitle{
       margin:0;
-      color: rgba(234,242,255,.82);
+      color: rgba(3,21,37,.72);
       font-size: 14.5px;
       line-height: 1.45;
+    }
+    .badges{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
     }
     .badge{
       display:inline-flex;
       align-items:center;
       gap:10px;
       padding: 10px 12px;
-      border: 1px solid rgba(255,255,255,.18);
+      border: 1px solid rgba(0,119,190,.28);
       border-radius: 999px;
-      background: rgba(255,255,255,.06);
+      background: rgba(255,255,255,.55);
       backdrop-filter: blur(10px);
-      color:#eaf2ff;
+      color:#0B3B57;
       font-size: 12.5px;
       white-space: nowrap;
+      font-weight: 650;
       height: fit-content;
     }
     .dot{
       width:10px;height:10px;border-radius:999px;
-      background: linear-gradient(135deg, var(--brand-2), var(--brand));
-      box-shadow: 0 0 0 4px rgba(0,168,224,.12);
+      background: linear-gradient(135deg, var(--att-blue), var(--att-blue-deep));
+      box-shadow: 0 0 0 4px rgba(0,168,224,.14);
     }
 
     /* Main Card */
@@ -94,35 +117,36 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow:hidden;
-      border: 1px solid rgba(255,255,255,.1);
+      border: 1px solid rgba(2,8,23,.08);
     }
 
     .cardhead{
-      padding: 22px 24px;
-      background: linear-gradient(135deg, rgba(0,168,224,.12), rgba(0,119,190,.08));
+      padding: 20px 22px;
+      background:
+        linear-gradient(135deg, rgba(0,168,224,.10), rgba(0,119,190,.06)),
+        linear-gradient(0deg, #ffffff, #ffffff);
       border-bottom: 1px solid var(--line);
     }
     .cardhead h2{
       margin:0;
-      font-size: 18px;
+      font-size: 16px;
       letter-spacing: -0.01em;
+      color:#062033;
     }
     .cardhead p{
       margin:8px 0 0 0;
       color: var(--muted);
       font-size: 13.5px;
       line-height: 1.5;
-      max-width: 900px;
+      max-width: 920px;
     }
 
-    .content{
-      padding: 22px 24px 26px;
-    }
+    .content{ padding: 20px 22px 24px; }
 
     .grid{
       display:grid;
       grid-template-columns: 1.05fr .95fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     /* Panels */
@@ -133,30 +157,29 @@
       overflow:hidden;
     }
     .panel .paneltitle{
-      padding: 14px 16px;
-      font-weight: 650;
-      font-size: 13.5px;
+      padding: 13px 14px;
+      font-weight: 750;
+      font-size: 13px;
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:10px;
       background: var(--soft);
       border-bottom: 1px solid var(--line);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color:#0B3B57;
     }
     .panel .paneltitle small{
-      font-weight: 500;
-      color: var(--muted);
+      font-weight: 600;
+      color: rgba(11,59,87,.65);
+      text-transform:none;
+      letter-spacing: 0;
     }
-    .panelbody{
-      padding: 14px 16px 16px;
-    }
+    .panelbody{ padding: 14px 14px 16px; }
 
     /* Inputs */
-    .inputs{
-      display:flex;
-      flex-direction:column;
-      gap: 12px;
-    }
+    .inputs{ display:flex; flex-direction:column; gap: 10px; }
     .row{
       display:grid;
       grid-template-columns: 1fr 160px;
@@ -167,38 +190,31 @@
       border-radius: 12px;
       background: #fff;
     }
-    .row:hover{ background: #fbfdff; }
-    .labelblock{
-      display:flex;
-      flex-direction:column;
-      gap: 4px;
-      min-width: 0;
-    }
+    .row:hover{ background: #FBFEFF; border-color: rgba(0,168,224,.25); }
+    .labelblock{ display:flex; flex-direction:column; gap: 4px; min-width:0; }
     .labelblock .label{
-      font-weight: 650;
+      font-weight: 750;
       font-size: 13.5px;
-      color: #111827;
+      color: #0F172A;
       line-height: 1.2;
     }
-    .labelblock .hint{
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .labelblock .hint{ font-size: 12.5px; color: var(--muted); }
     .hint .payout{
       font-family: var(--mono);
-      color: #1f2937;
-      background: #f3f4f6;
-      border: 1px solid #e5e7eb;
+      color: #05273F;
+      background: rgba(0,168,224,.08);
+      border: 1px solid rgba(0,168,224,.22);
       padding: 2px 8px;
       border-radius: 999px;
       display:inline-block;
+      font-weight: 700;
     }
 
     input[type="number"]{
       width: 100%;
       padding: 12px 12px;
       font-size: 16px;
-      border: 1px solid #d1d5db;
+      border: 1px solid #D1D5DB;
       border-radius: 12px;
       outline: none;
       transition: box-shadow .2s, border-color .2s;
@@ -208,36 +224,37 @@
     }
     input[type="number"]:focus{
       border-color: rgba(0,119,190,.7);
-      box-shadow: 0 0 0 4px rgba(0,168,224,.12);
+      box-shadow: 0 0 0 4px rgba(0,168,224,.18);
     }
 
     /* Results */
-    .summary{
-      display:flex;
-      flex-direction:column;
-      gap: 12px;
-    }
+    .summary{ display:flex; flex-direction:column; gap: 12px; }
 
     .total{
       border-radius: 14px;
       padding: 16px 16px;
-      background: linear-gradient(135deg, rgba(0,168,224,.16), rgba(0,119,190,.10));
+      background:
+        radial-gradient(900px 200px at 0% 0%, rgba(0,168,224,.20), transparent 55%),
+        linear-gradient(135deg, rgba(0,168,224,.16), rgba(0,119,190,.12));
       border: 1px solid rgba(0,119,190,.18);
     }
     .total .kicker{
-      color: var(--muted);
+      color: rgba(3,21,37,.70);
       font-size: 12.5px;
       margin-bottom: 8px;
+      font-weight: 650;
+      letter-spacing: .02em;
     }
     .total .amount{
       font-size: 36px;
       letter-spacing: -0.03em;
-      font-weight: 800;
+      font-weight: 900;
       line-height: 1.05;
+      color:#031525;
     }
     .total .meta{
       margin-top: 10px;
-      color: var(--muted);
+      color: rgba(3,21,37,.62);
       font-size: 13px;
     }
 
@@ -252,7 +269,7 @@
     .chip{
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 12px 12px;
+      padding: 12px;
       background: #fff;
     }
     .chipTop{
@@ -263,14 +280,16 @@
       margin-bottom: 6px;
     }
     .chipTop .name{
-      font-weight: 700;
+      font-weight: 800;
       font-size: 13.5px;
       line-height: 1.2;
+      color:#0B3B57;
     }
     .chipTop .money{
-      font-weight: 800;
+      font-weight: 900;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      color:#031525;
     }
     .chip .calc{
       color: var(--muted);
@@ -279,105 +298,89 @@
     }
 
     .empty{
-      border: 1px dashed #cbd5e1;
-      background: #f8fafc;
-      color: #64748b;
+      border: 1px dashed rgba(0,119,190,.35);
+      background: rgba(0,168,224,.06);
+      color: rgba(3,21,37,.70);
       padding: 14px;
       border-radius: 14px;
       font-size: 13.5px;
       line-height: 1.35;
     }
 
-    /* Table */
-    .tablewrap{
-      margin-top: 18px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      overflow:hidden;
-    }
-    table{
-      width:100%;
-      border-collapse: collapse;
-      background:#fff;
-    }
-    thead{
-      background: #0b1220;
-      color: #eaf2ff;
-    }
-    th, td{
-      padding: 14px 14px;
-      text-align:left;
-      border-bottom: 1px solid var(--line);
-      font-size: 13.5px;
-    }
-    tbody tr:hover{ background: #fbfdff; }
-    tbody tr:last-child td{ border-bottom:none; }
-    td.payout{
-      font-weight: 800;
-      color: #0b3b57;
-    }
-
-    /* Notes */
-    .notes{
-      margin-top: 16px;
-      display:grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .note{
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      background: #fff;
-    }
-    .note h4{
-      margin:0 0 8px 0;
-      font-size: 13.5px;
-      letter-spacing: -0.01em;
-    }
-    .note ul{
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
     .disclaimer{
-      color: #64748b;
+      color: rgba(3,21,37,.62);
       font-size: 12.5px;
       margin-top: 10px;
       line-height: 1.45;
     }
 
-    /* Footer actions */
+    /* Actions */
     .actions{
       display:flex;
       gap: 10px;
       flex-wrap: wrap;
       align-items:center;
       justify-content:flex-end;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .btn{
       appearance:none;
-      border: 1px solid #d1d5db;
+      border: 1px solid #D1D5DB;
       background:#fff;
-      color:#111827;
+      color:#0F172A;
       border-radius: 999px;
       padding: 10px 12px;
       font-size: 13px;
-      font-weight: 650;
+      font-weight: 750;
       cursor:pointer;
       transition: transform .06s ease, box-shadow .2s, border-color .2s;
     }
     .btn:hover{
-      border-color:#9ca3af;
-      box-shadow: 0 8px 20px rgba(0,0,0,.08);
+      border-color: rgba(0,119,190,.45);
+      box-shadow: 0 10px 24px rgba(2,8,23,.10);
     }
     .btn:active{ transform: translateY(1px); }
     .btn.primary{
-      border-color: rgba(0,119,190,.35);
-      background: linear-gradient(135deg, rgba(0,168,224,.15), rgba(0,119,190,.12));
+      border-color: rgba(0,119,190,.38);
+      background: linear-gradient(135deg, rgba(0,168,224,.18), rgba(0,119,190,.14));
+      color:#05273F;
+    }
+
+    /* Table */
+    .tablewrap{
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow:hidden;
+    }
+    table{ width:100%; border-collapse: collapse; background:#fff; }
+    thead{
+      background: linear-gradient(135deg, var(--att-blue), var(--att-blue-deep));
+      color: #ffffff;
+    }
+    th, td{
+      padding: 14px;
+      text-align:left;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+      vertical-align: top;
+    }
+    tbody tr:hover{ background: #FBFEFF; }
+    tbody tr:last-child td{ border-bottom:none; }
+    td.payout{ font-weight: 900; color: #05273F; }
+
+    /* Footer */
+    .footer{
+      margin-top: 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: rgba(3,21,37,.60);
+      font-size: 12.5px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
     }
 
     /* Responsive */
@@ -392,15 +395,16 @@
       .row{ grid-template-columns: 1fr; }
       input[type="number"]{ text-align:left; }
       .total .amount{ font-size: 32px; }
+      .heroTop{ flex-direction: column; }
+      .badges{ justify-content:flex-start; }
     }
 
     /* Print-friendly */
     @media print{
       body{ background:#fff; padding: 0; }
-      .topbar{ color:#111; }
-      .badge{ display:none; }
-      .card{ box-shadow:none; border: 1px solid #e5e7eb; }
-      thead{ background:#111; color:#fff; }
+      .hero{ box-shadow:none; }
+      .card{ box-shadow:none; border: 1px solid #E5E7EB; }
+      thead{ background: #0B3B57 !important; color:#fff !important; }
       .actions{ display:none; }
     }
   </style>
@@ -408,19 +412,20 @@
 
 <body>
   <div class="container">
-    <div class="topbar">
-      <div class="brandblock">
-        <h1 class="title">Rate Plan Activation Earnings Calculator</h1>
-        <p class="subtitle">
-          Enter your expected monthly activations by plan-price tier to estimate earnings.
-          Payouts shown are per activation and based on the tier payout table below.
-        </p>
+    <header class="hero">
+      <div class="heroTop">
+        <div class="brandblock">
+          <h1 class="title">AT&amp;T Rate Plan Activation Earnings Calculator</h1>
+          <p class="subtitle">
+            Enter your expected monthly activations by plan-price tier to estimate earnings.
+            Payouts shown are per activation and based on the tier payout table below.
+          </p>
+          <div class="badges">
+            <div class="badge"><span class="dot"></span> Partner-facing calculator</div>
+          </div>
+        </div>
       </div>
-      <div class="badge" aria-label="Version label">
-        <span class="dot"></span>
-        Calculator v1 (shareable)
-      </div>
-    </div>
+    </header>
 
     <div class="card">
       <div class="cardhead">
@@ -523,9 +528,7 @@
                 </div>
 
                 <div id="tier-results" class="breakdown">
-                  <div class="empty">
-                    Add activations on the left to see earnings by tier.
-                  </div>
+                  <div class="empty">Enter activations to see earnings by tier and total.</div>
                 </div>
 
                 <div class="disclaimer">
@@ -558,16 +561,9 @@
           </table>
         </div>
 
-        <!-- Notes -->
-        <div class="notes">
-          <div class="note">
-            <h4>Tips to maximize earnings</h4>
-            <ul>
-              <li>Higher-tier plans drive substantially higher payout per activation.</li>
-              <li>A balanced mix of mid + premium tiers often yields the best blend of volume and value.</li>
-              <li>Use this model in QBRs to align plan mix with revenue targets and compensation goals.</li>
-            </ul>
-          </div>
+        <div class="footer">
+          <div>© <span id="year"></span> AT&amp;T (Partner estimate tool)</div>
+          <div>AT&amp;T Rate Plan Activation Earnings Calculator • v1</div>
         </div>
 
       </div>
@@ -575,7 +571,6 @@
   </div>
 
   <script>
-    // Same payout structure + logic as your original calculator
     const tiers = [
       { name: '$0.25 - $1.99 Plans', payout: 1.30, id: 'tier1' },
       { name: '$2.00 - $5.99 Plans', payout: 5.20, id: 'tier2' },
@@ -586,11 +581,9 @@
       { name: '$60.00+ Plans', payout: 227.50, id: 'tier7' }
     ];
 
-    function formatMoney(n){
-      return '$' + n.toFixed(2);
-    }
+    function formatMoney(n){ return '$' + n.toFixed(2); }
 
-    function calculate() {
+    function calculate(){
       let total = 0;
       let totalActivations = 0;
       let resultsHTML = '';
@@ -599,7 +592,7 @@
         const qty = parseFloat(document.getElementById(tier.id).value) || 0;
         const earnings = qty * tier.payout;
 
-        if (qty > 0) {
+        if (qty > 0){
           total += earnings;
           totalActivations += qty;
 
@@ -615,12 +608,8 @@
         }
       });
 
-      if (!resultsHTML) {
-        resultsHTML = `
-          <div class="empty">
-            Add activations on the left to see earnings by tier.
-          </div>
-        `;
+      if (!resultsHTML){
+        resultsHTML = `<div class="empty">Enter activations to see earnings by tier and total.</div>`;
       }
 
       document.getElementById('tier-results').innerHTML = resultsHTML;
@@ -635,14 +624,13 @@
     }
 
     async function copySummary(){
-      // Creates a clean, reseller-friendly summary to paste into email/Teams
       let total = 0;
       let totalActivations = 0;
       const lines = [];
 
       tiers.forEach(tier => {
         const qty = parseFloat(document.getElementById(tier.id).value) || 0;
-        if (qty > 0) {
+        if (qty > 0){
           const earnings = qty * tier.payout;
           total += earnings;
           totalActivations += qty;
@@ -650,7 +638,7 @@
         }
       });
 
-      lines.push(`---`);
+      lines.push('---');
       lines.push(`Total activations: ${totalActivations}`);
       lines.push(`Estimated earnings: ${formatMoney(total)}`);
 
@@ -660,7 +648,6 @@
         await navigator.clipboard.writeText(text);
         alert('Summary copied to clipboard.');
       }catch(e){
-        // fallback
         const ta = document.createElement('textarea');
         ta.value = text;
         document.body.appendChild(ta);
@@ -671,7 +658,7 @@
       }
     }
 
-    // Initialize
+    document.getElementById('year').textContent = new Date().getFullYear();
     calculate();
   </script>
 </body>
